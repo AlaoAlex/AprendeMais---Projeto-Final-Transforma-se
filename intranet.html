@@ -7,63 +7,267 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section>
-        <img src="img/logo-lateral.png" alt="livro-com-sol">
-        <nav class="nav">
-            <a href="#inicio">Inicio</a>
-            <a href="#trilhas">Minhas Trilhas</a>
-            <a href="#quizzes">Quizzes</a>
-            <a href="#notas">Notas</a>
-    </section>
-    <main>
-        <section id="trilhas"></section>
-        <h2>Minha Trilha</h2>
-        <p>Explore as matérias e encontre o que precisa.</p>
-    <button type="button" class="btn-pesquisa">Buscar aula ou assunto...</button>
-        <label for="disciplina"></label>
-        <select name="disciplina" id="op-disciplina">
-        <option value=""selectd>Todas as disciplina</option>
-        <option value="op1">Português</option>
-        <option value="op2">Matemática</option>
-        <option value="op3">História</option>
-        <option value="op4">Ciências</option>
-    </select>
-        <label for="nivel"></label>  
-        <select name="niveis" id="op-niveis">
-        <option value=""selectd>Todos os níveis</option>
-        <option value="basico">Básico</option>
-        <option value="intermediario">intermediário</option>
-        <option value="avancado">avançado</option>
-    </select>
-    <hr>
-    <select id="portugues"></select>
-        <img src="img/logo-portugues.jpg" alt="livro">
-        <h3>Português</h3>
-        <p>interpretação de texto</p>
-        <p>Leia, compreenda e intreperte.</p>
-        <span>5 Aulas</span>
-        <span></span>
-    <select id="matematica"></select>
-        <img src="img/logo-matematica.jpg" alt="calculadora">
-        <h3>Matemática</h3>
-        <p>Funções de 1 e 2 grau</p>
-        <p>Conceitos, gráficos e aplicações.</p>
-        <span>6 Aulas</span>
-        <span>intermediário</span>
-    <select id="ciencia"></select>
-        <img src="img/logo-ciencias.jpg" alt="folhas">
-        <h3>Ciências</h3>
-        <p>Ecossistemas e biodiversidade</p>
-        <p>Relações entre seres vivos e meio ambiente.</p>
-        <span></span>
-        <span></span>
-    <select id="historia"></select>
-        <img src="img/logo-historia.jpg" alt="">
-        <h3>História</h3>
-        <p>Brasil República</p>
-        <p>Da proclamação à redemocratização</p>
-        <span></span>
-        <span></span>
+
+    <main class="principal">
+    
+        <!-- MENU LATERAL -->
+        <section class="conteiner-box menu" id="menu">
+            <img src="img/logo-lateral.png" alt="livro-com-sol" class="logo">
+            <nav class="nav">
+                <a href="#inicio" class="link" id="link-inicio">Inicio</a>
+                <a href="#trilhas" class="link" id="link-trilhas">Minhas Trilhas</a>
+                <a href="#quizzes" class="link" id="link-quizzes">Quizzes</a>
+                <a href="#notas" class="link" id="link-notas">Notas</a>
+            </nav>
+        </section>
+
+        <!-- INÍCIO -->
+        <section class="conteiner-box content-box" id="inicio">
+            <div class="inicio" id="area-inicio">
+                upar conteudo
+            </div>
+        </section>
+
+        <!-- MINHA TRILHA -->
+        <section class="conteiner-box trilhas" id="trilhas">
+            <h2 class="titulo">Minha Trilha</h2>
+            <p class="subtitulo">Explore as matérias e encontre o que precisa.</p>
+
+            <input type="search" list="lista-materias" class="btn-pesquisa" id="campo-busca" placeholder="Buscar aula ou assunto..."/>
+            <datalist id="lista-materias">
+                <option value="Português-Interpretação de texto">
+                <option value="Matemática-Funções de 1º e 2º grau">
+                <option value="Ciências-Ecossistemas e biodiversidade">
+                <option value="História-Brasil República">
+            </datalist>
+
+            <label for="op-disciplina" class="label"></label>
+            <select name="disciplina" id="op-disciplina" class="filtro">
+                <option value="" selected>Todas as disciplina</option>
+                <option value="op1">Português</option>
+                <option value="op2">Matemática</option>
+                <option value="op3">História</option>
+                <option value="op4">Ciências</option>
+            </select>
+
+            <label for="op-niveis" class="label"></label>  
+            <select name="niveis" id="op-niveis" class="filtro">
+                <option value="" selected>Todos os níveis</option>
+                <option value="basico">Básico</option>
+                <option value="intermediario">intermediário</option>
+                <option value="avancado">avançado</option>
+            </select>
+
+            <hr class="linha">
+
+            <!-- Português -->
+            <select id="portugues" class="selecao"></select>
+            <img src="img/logo-portugues.jpg" alt="livro" class="icone">
+            <h3 class="materia">Português</h3>
+            <p class="assunto">interpretação de texto</p>
+            <p class="descricao">Leia, compreenda e intreperte.</p>
+            <span class="tag-aulas">5 Aulas</span>
+            <span class="tag-nivel">Todos os niveis</span>
+
+            <!-- Matemática -->
+            <select id="matematica" class="selecao"></select>
+            <img src="img/logo-matematica.jpg" alt="calculadora" class="icone">
+            <h3 class="materia">Matemática</h3>
+            <p class="assunto">Funções de 1 e 2 grau</p>
+            <p class="descricao">Conceitos, gráficos e aplicações.</p>
+            <span class="tag-aulas">6 Aulas</span>
+            <span class="tag-nivel">Intermediário</span>
+
+            <!-- Ciências -->
+            <select id="ciencia" class="selecao"></select>
+            <img src="img/logo-ciencias.jpg" alt="folhas" class="icone">
+            <h3 class="materia">Ciências</h3>
+            <p class="assunto">Ecossistemas e biodiversidade</p>
+            <p class="descricao">Relações entre seres vivos e meio ambiente.</p>
+            <span class="tag-aulas">4 Aulas</span>
+            <span class="tag-nivel">Intermediário</span>
+
+            <!-- História -->
+            <select id="historia" class="selecao"></select>
+            <img src="img/logo-historia.jpg" alt="livro" class="icone">
+            <h3 class="materia">História</h3>
+            <p class="assunto">Brasil República</p>
+            <p class="descricao">Da proclamação à redemocratização</p>
+            <span class="tag-aulas">5 Aulas</span>
+            <span class="tag-nivel">Todos os niveis</span>
+        </section>
+
+        <!-- QUIZZES -->
+        <section class="conteiner-box quizzes" id="quizzes">
+            <div class="caixa-quiz">
+                <div class="topo-quiz">
+                    <h2 class="titulo" id="titulo-quiz">Desafio de Matemática</h2>
+                    <p class="subtitulo">Resolva a questão e escolha a alternativa correta</p>
+                </div>
+
+                <form class="formulario" id="form-quiz">
+                    <div class="progresso">
+                        <label for="progresso-quiz" class="texto" id="texto-progresso">3 de 10</label>
+                        <progress id="progresso-quiz" class="barra" value="3" max="10">30%</progress>
+                    </div>
+
+                    <hr class="linha">  
+
+                    <fieldset class="questao" id="bloco-questao">
+                        <legend class="pergunta" id="texto-pergunta">1. Qual é o resultado de 2 + 3 × 4?</legend>
+                        <div class="opcao">
+                            <label class="label">
+                                <input type="radio" name="questao1" value="14" class="radio" id="alt-1" checked/>
+                                <span class="resposta">14</span>
+                            </label>
+                        </div>
+                        <div class="opcao">
+                            <label class="label">
+                                <input type="radio" name="questao1" value="20" class="radio" id="alt-2"/>
+                                <span class="resposta">20</span>
+                            </label>
+                        </div>
+                        <div class="opcao">
+                            <label class="label">
+                                <input type="radio" name="questao1" value="10" class="radio" id="alt-3"/>
+                                <span class="resposta">10</span>
+                            </label>
+                        </div>
+                        <div class="opcao">
+                            <label class="label">
+                                <input type="radio" name="questao1" value="12" class="radio" id="alt-4"/>
+                                <span class="resposta">12</span>
+                            </label>
+                        </div>
+                        <hr class="linha">
+                        <div class="dica" id="box-dica">
+                            <span class="icone-dica">?</span>
+                            <span class="texto-dica" id="texto-dica">Lembre-se que a multiplicação tem propriedade sobre a adição.</span>
+                        </div>
+                    </fieldset>
+
+                    <div class="tempo">
+                        <span class="icone"></span>
+                        <br>
+                        <span class="texto"><time id="tempo-restante">12:34</time>restantes</span>
+                    </div>
+
+                    <div class="rodape-quiz">
+                        <button type="submit" class="botao" id="btn-proxima">Proxima pergunta</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- RESULTADO DO QUIZ -->
+        <section class="conteiner-box resultado-quizz" id="resultado">
+            <img src="img/confeti.png" alt="confeti" class="confeti">
+            <img src="img/trofeu-1.png" alt="trofeu" class="trofeu">
+            <img src="img/confeti.png" alt="confeti" class="confeti">
+            <h2 class="pontuacao" id="nota-final">9/10</h2>
+            <h2 class="titulo" id="mensagem-final">Você mandou bem Maria!</h2>
+            <p class="subtitulo">Seu esforço está trazendo ótimos resultados.</p> 
+
+            <div class="acertos-erros">
+                <div class="resumo">
+                    <article class="card">
+                        <span class="texto">Acertos</span>
+                        <strong class="numero" id="total-acertos">9</strong>
+                    </article>
+
+                    <article class="card">
+                        <span class="texto">Erros</span>
+                        <strong class="numero" id="total-erros">1</strong>
+                    </article>
+
+                    <article class="card">
+                        <span class="texto">Tempo</span>
+                        <strong class="numero" id="tempo-total">8 min</strong>
+                    </article>
+                </div>
+
+                <div class="baixo">
+                    <section class="conteiner-box desempenho-assunto" id="desempenho">
+                        <h3 class="titulo">Seu desempenho por assunto</h3>
+
+                        <div class="item">
+                            <label for="prog-mat" class="texto">Matemática</label>
+                            <progress id="prog-mat" class="barra" value="90" max="100">90%</progress>
+                            <span class="porcentagem" id="perc-mat">90%</span>
+                        </div>
+
+                        <div class="item">
+                            <label for="prog-port" class="texto">Português</label>
+                            <progress id="prog-port" class="barra" value="80" max="100">80%</progress>
+                            <span class="porcentagem" id="perc-port">80%</span>
+                        </div>
+
+                        <div class="item">
+                            <label for="prog-cien" class="texto">Ciências</label>
+                            <progress id="prog-cien" class="barra" value="75" max="100">75%</progress>
+
+                        <li class="item">
+                            <img src="img/logo-ciencias.jpg" alt="Ciências" class="icone">
+                            <div class="info">
+                                <label for="nota-cien" class="texto">Ciências</label>
+                                <span class="nota" id="valor-cien">8,0</span>
+                                <progress id="nota-cien" class="barra" value="8" max="10">8,0</progress>
+                            </div>
+                        </li>
+
+                        <li class="item">
+                            <img src="img/logo-historia.jpg" alt="História" class="icone">
+                            <div class="info">
+                                <label for="nota-hist" class="texto">História</label>
+                                <span class="nota" id="valor-hist">10</span>
+                                <progress id="nota-hist" class="barra" value="10" max="10">10</progress>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="coluna">
+                    <h3 class="subtitulo">Atividades pendentes</h3>
+                    <ul class="lista" id="lista-atividades">
+                        <li class="item" id="atividade-1">
+                            <img src="img/atividade-1.jpg" alt="Prova" class="icone">
+                            <div class="info">
+                                <strong class="titulo-atividade">Prova de Matemática</strong>
+                                <span class="prazo">Vence em 2 dias</span>
+                            </div>
+                            <span class="status" id="status-1">Pendente</span>
+                        </li>
+
+                        <li class="item" id="atividade-2">
+                            <img src="img/atividade-2.jpg" alt="Redação" class="icone">
+                            <div class="info">
+                                <strong class="titulo-atividade">Redação de Português</strong>
+                                <span class="prazo">Vence em 7 dias</span>
+                            </div>
+                            <span class="status" id="status-2">Pendente</span>
+                        </li>
+
+                        <li class="item" id="atividade-3">
+                            <img src="img/ativadida-3.jpg" alt="Trabalho" class="icone">
+                            <div class="info">
+                                <strong class="titulo-atividade">Trabalho de Ciências</strong>
+                                <span class="prazo">Vence em 4 dias</span>
+                            </div>
+                            <span class="status" id="status-3">Pendente</span>
+                        </li>
+
+                        <li class="item" id="atividade-4">
+                            <img src="img/atividade-4.jpg" alt="Leitura" class="icone">
+                            <div class="info">
+                                <strong class="titulo-atividade">Leitura de História</strong>
+                                <span class="prazo">Vence em 5 dias</span>
+                            </div>
+                            <span class="status" id="status-4">Pendente</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
 </body>
 </html>
