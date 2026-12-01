@@ -1,0 +1,31 @@
+                <select id="portugues" class="selecao"></select>
+                <img src="img/logo-portugues.jpg" alt="livro" class="icone">
+                <h3 class="materia">Português</h3>
+                <p class="assunto">interpretação de texto</p>
+                <p class="descricao">Leia, compreenda e intreperte.</p>
+                <span class="tag-aulas">5 Aulas</span>
+                <span class="tag-nivel">Todos os niveis</span>
+                <!-- Matemática -->
+                <select id="matematica" class="selecao"></select>
+                <img src="img/logo-matematica.jpg" alt="calculadora" class="icone">
+                <h3 class="materia">Matemática</h3>
+                <p class="assunto">Funções de 1 e 2 grau</p>
+                <p class="descricao">Conceitos, gráficos e aplicações.</p>
+                <span class="tag-aulas">6 Aulas</span>
+                <span class="tag-nivel">Intermediário</span>
+                <!-- Ciências -->
+                <select id="ciencia" class="selecao"></select>
+                <img src="img/logo-ciencias.jpg" alt="folhas" class="icone">
+                <h3 class="materia">Ciências</h3>
+                <p class="assunto">Ecossistemas e biodiversidade</p>
+                <p class="descricao">Relações entre seres vivos e meio ambiente.</p>
+                <span class="tag-aulas">4 Aulas</span>
+                <span class="tag-nivel">Intermediário</span>
+                <!-- História -->
+                <select id="historia" class="selecao"></select>
+                <img src="img/logo-historia.jpg" alt="livro" class="icone">
+                <h3 class="materia">História</h3>
+                <p class="assunto">Brasil República</p>
+                <p class="descricao">Da proclamação à redemocratização</p>
+                <span class="tag-aulas">5 Aulas</span>
+                <span class="tag-nivel">Todos os niveis</span>
