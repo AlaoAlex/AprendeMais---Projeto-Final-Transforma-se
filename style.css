@@ -154,6 +154,7 @@ main > a{
     object-fit: contain;
     margin-bottom: 10px;
 }
+
 .icon-principal h3{
     font-size: 16px;
     font-weight: normal;
@@ -217,11 +218,6 @@ main > a{
     background-color: var(--branco);
     padding: 30px;
     border-radius: 20px;
-    display: none;
-}
-
-.active{
-    display: block;
 }
 
 .form-box h2{
@@ -302,13 +298,14 @@ main > a{
 
 /* INTRANET */
 
+/* ESTRUTURA PRINCIPAL */
+
 main:has(.nav-lateral){
     display: block;
     position: relative;
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow: visible;
     background-color: var(--branca-pura);
 }
 
@@ -360,53 +357,41 @@ main:has(.nav-lateral) .nav-lateral .nav a:hover{
     background-color: var(--verde-agua);
 }
 
-/* CAIXA DE CONTEÚDO (todas as seções) */
+/* INICIO */
 
 main:has(.nav-lateral) .content-box{
     width: calc(100% - 200px);
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
     margin-left: 200px;
-    padding: clamp(14px, 3vh, 32px) 32px;
-    overflow: hidden;
+    padding: 40px;
+    overflow: visible;
     background-color: var(--branca-pura);
+    border-bottom: 2px solid var(--platina);
 }
 
-/* INICIO */
+main:has(.nav-lateral) #inicio{
+    min-height: 500px;
+}
 
 main:has(.nav-lateral) .inicio{
-    height: 100%;
     padding: 20px;
     background-color: var(--branco);
-    border-radius: 15px;
-    overflow: auto;
+    border-radius: 15px; 
 }
 
 /* MINHA TRILHA */
 
-main:has(.nav-lateral) .trilhas{
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-}
-
 main:has(.nav-lateral) .trilha-superior{
-    flex: 0 0 auto;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: clamp(12px, 2.5vh, 24px);
-}
-
-main:has(.nav-lateral) .trilha-superior .label{
-    display: none;
+    gap: 15px;
+    margin-bottom: 30px;
 }
 
 main:has(.nav-lateral) .trilha-superior .titulo{
     width: 100%;
-    font-size: clamp(22px, 3.6vh, 28px);
+    font-size: 28px;
     color: var(--azul-marinho);
 }
 
@@ -414,13 +399,13 @@ main:has(.nav-lateral) .trilha-superior .subtitulo{
     width: 100%;
     font-size: 14px;
     color: var(--cinza-medio);
-    margin-top: -6px;
+    margin-top: -10px;
 }
 
 main:has(.nav-lateral) .btn-pesquisa{
     flex: 1;
     min-width: 200px;
-    height: 42px;
+    height: 45px;
     padding: 0 15px;
     border: 1px solid var(--platina);
     border-radius: 12px;
@@ -428,6 +413,7 @@ main:has(.nav-lateral) .btn-pesquisa{
     color: var(--azul-marinho);
     font-size: 14px;
     outline: none;
+    cursor: pointer;
 }
 
 main:has(.nav-lateral) .btn-pesquisa:focus{
@@ -436,7 +422,7 @@ main:has(.nav-lateral) .btn-pesquisa:focus{
 
 main:has(.nav-lateral) .filtro{
     min-width: 150px;
-    height: 42px;
+    height: 45px;
     padding: 0 15px;
     border: 1px solid var(--platina);
     border-radius: 12px;
@@ -452,26 +438,22 @@ main:has(.nav-lateral) .filtro:focus{
 }
 
 main:has(.nav-lateral) .trilha-inferior{
-    flex: 1;
-    min-height: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 2.5vh, 24px);
+    gap: 25px;
 }
 
 main:has(.nav-lateral) .box-trilha{
-    min-height: 0;
-    padding: clamp(14px, 2.5vh, 22px);
+    min-height: 190px;
+    padding: 25px;
     background-color: var(--branco);
     border: 1px solid var(--platina);
     border-radius: 15px;
     display: flex;
     flex-wrap: wrap;
-    align-content: center;
+    align-content: flex-start;
     align-items: flex-start;
     column-gap: 8px;
-    overflow: hidden;
     transition: 0.3s;
 }
 
@@ -485,46 +467,48 @@ main:has(.nav-lateral) .box-trilha:hover{
 }
 
 main:has(.nav-lateral) .trilha-icone{
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     object-fit: cover;
     border-radius: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 main:has(.nav-lateral) .box-trilha h2{
     font-size: 18px;
     color: var(--azul-marinho);
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 main:has(.nav-lateral) .box-trilha h3{
     font-size: 15px;
     color: var(--azul-marinho);
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 main:has(.nav-lateral) .box-trilha p{
     font-size: 13px;
     color: var(--cinza-medio);
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 main:has(.nav-lateral) .tag-aulas,
 main:has(.nav-lateral) .tag-nivel{
     display: inline-block;
-    padding: 5px 12px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
-    color: var(--branco);
+    margin-right: 5px;
 }
 
 main:has(.nav-lateral) .tag-aulas{
-    background-color: var(--azul-marinho);
+    background-color: var(--platina);
+    color: var(--branco);
 }
 
 main:has(.nav-lateral) .tag-nivel{
     background-color: var(--verde-agua);
+    color: var(--branco);
 }
 
 /* QUIZ */
@@ -532,19 +516,14 @@ main:has(.nav-lateral) .tag-nivel{
 main:has(.nav-lateral) .quiz{
     width: 100%;
     max-width: 1000px;
-    height: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
+    margin: auto;
 }
 
 main:has(.nav-lateral) .header-quiz{
-    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: clamp(10px, 2vh, 20px);
+    margin-bottom: 30px;
     color: var(--azul-marinho);
 }
 
@@ -569,14 +548,13 @@ main:has(.nav-lateral) .progresso .barra{
 }
 
 main:has(.nav-lateral) .quiz-superior{
-    flex: 0 0 auto;
-    margin-bottom: clamp(10px, 2vh, 20px);
+    margin-bottom: 25px;
 }
 
 main:has(.nav-lateral) .quiz-superior .titulo{
-    font-size: clamp(22px, 3.6vh, 28px);
+    font-size: 28px;
     color: var(--azul-marinho);
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 main:has(.nav-lateral) .quiz-superior .subtitulo{
@@ -584,29 +562,22 @@ main:has(.nav-lateral) .quiz-superior .subtitulo{
     color: var(--cinza-medio);
 }
 
-main:has(.nav-lateral) .quiz-inferior{
-    flex: 1;
-    min-height: 0;
-}
-
 main:has(.nav-lateral) .box-quiz{
     width: 100%;
-    height: 100%;
-    padding: clamp(16px, 3vh, 28px);
+    padding: 30px;
     background-color: var(--branco);
     border: 1px solid var(--platina);
     border-radius: 20px;
-    overflow: auto; 
 }
 
 main:has(.nav-lateral) .pergunta{
-    font-size: clamp(17px, 2.8vh, 20px);
+    font-size: 20px;
     color: var(--azul-marinho);
-    margin-bottom: clamp(12px, 2.5vh, 22px);
+    margin-bottom: 25px;
 }
 
 main:has(.nav-lateral) .opcao{
-    margin-bottom: clamp(8px, 1.5vh, 12px);
+    margin-bottom: 15px;
 }
 
 main:has(.nav-lateral) .opcao .label{
@@ -614,7 +585,7 @@ main:has(.nav-lateral) .opcao .label{
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: clamp(9px, 1.6vh, 14px) 15px;
+    padding: 15px;
     border: 1px solid var(--platina);
     border-radius: 12px;
     background-color: var(--branco);
@@ -640,14 +611,13 @@ main:has(.nav-lateral) .dica{
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 12px 15px;
-    margin-top: clamp(12px, 2vh, 20px);
+    padding: 15px;
+    margin-top: 25px;
     background-color: var(--branca-pura);
     border-radius: 12px;
 }
 
 main:has(.nav-lateral) .icone-dica{
-    flex: 0 0 25px;
     width: 25px;
     height: 25px;
     border-radius: 50%;
@@ -665,21 +635,20 @@ main:has(.nav-lateral) .texto-dica{
 }
 
 main:has(.nav-lateral) .footer-quiz{
-    flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: clamp(10px, 2vh, 20px);
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
 }
 
 main:has(.nav-lateral) .footer-quiz .texto{
-    margin-right: auto; 
     font-size: 14px;
     color: var(--azul-marinho);
 }
 
 main:has(.nav-lateral) .footer-quiz .botao{
-    padding: 12px 25px;
+    padding: 13px 25px;
     border: none;
     border-radius: 12px;
     background-color: var(--verde-agua);
@@ -691,47 +660,40 @@ main:has(.nav-lateral) .footer-quiz .botao{
 main:has(.nav-lateral) .footer-quiz .botao:hover{
     background-color: var(--azul-marinho);
 }
- 
+
 /* RESULTADO DO QUIZ */
 
 main:has(.nav-lateral) .resultado-superior{
-    height: 34%;
-    margin-bottom: 2%;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: center;
+    flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 2px 20px;
-    overflow: hidden;
-}
-
-main:has(.nav-lateral) .resultado-superior > :is(h2, h3, p){
-    width: 100%;
+    margin-bottom: 30px;
 }
 
 main:has(.nav-lateral) .trofeu{
-    width: clamp(55px, 10vh, 85px);
-    height: clamp(55px, 10vh, 85px);
+    width: 100px;
+    height: 100px;
     object-fit: contain;
+    margin: 15px;
 }
 
 main:has(.nav-lateral) .confeti{
-    width: clamp(30px, 6vh, 50px);
-    height: clamp(30px, 6vh, 50px);
+    width: 50px;
+    height: 50px;
     object-fit: contain;
 }
 
 main:has(.nav-lateral) .pontuacao{
-    font-size: clamp(30px, 5.5vh, 40px);
-    line-height: 1.1;
+    font-size: 40px;
     color: var(--verde-agua);
+    margin-bottom: 10px;
 }
 
 main:has(.nav-lateral) .resultado-superior .titulo{
-    font-size: clamp(18px, 3vh, 24px);
+    font-size: 24px;
     color: var(--azul-marinho);
+    margin-bottom: 10px;
 }
 
 main:has(.nav-lateral) .resultado-superior .subtitulo{
@@ -740,19 +702,14 @@ main:has(.nav-lateral) .resultado-superior .subtitulo{
 }
 
 main:has(.nav-lateral) .resultado-centro{
-    height: 16%;
-    margin-bottom: 2%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    margin-bottom: 30px;
 }
 
 main:has(.nav-lateral) .card-resumo{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
+    padding: 25px;
     text-align: center;
     background-color: var(--branco);
     border: 1px solid var(--platina);
@@ -765,14 +722,13 @@ main:has(.nav-lateral) .card-resumo .texto{
 }
 
 main:has(.nav-lateral) .card-resumo p{
-    font-size: clamp(22px, 4vh, 30px);
+    font-size: 30px;
     font-weight: bold;
     color: var(--azul-marinho);
-    margin-top: 4px;
+    margin-top: 10px;
 }
 
 main:has(.nav-lateral) .resultado-inferior{
-    height: 46%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 25px;
@@ -780,29 +736,23 @@ main:has(.nav-lateral) .resultado-inferior{
 
 main:has(.nav-lateral) .estatisticas,
 main:has(.nav-lateral) .mensagem{
-    min-height: 0;
     background-color: var(--branco);
     border: 1px solid var(--platina);
     border-radius: 15px;
-    padding: clamp(14px, 2.5vh, 22px);
-    overflow: auto;
-}
-
-main:has(.nav-lateral) .estatisticas{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: 25px;
 }
 
 main:has(.nav-lateral) .estatisticas .titulo{
     font-size: 18px;
     color: var(--azul-marinho);
+    margin-bottom: 25px;
 }
 
 main:has(.nav-lateral) .estatisticas .item{
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-bottom: 20px;
 }
 
 main:has(.nav-lateral) .estatisticas .item .texto{
@@ -816,30 +766,21 @@ main:has(.nav-lateral) .estatisticas .item .barra{
 }
 
 main:has(.nav-lateral) .porcentagem{
-    width: 38px;
-    text-align: right;
     font-size: 13px;
     color: var(--azul-marinho);
-}
-
-main:has(.nav-lateral) .mensagem{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
 }
 
 main:has(.nav-lateral) .mensagem h2{
     font-size: 20px;
     color: var(--verde-agua);
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 main:has(.nav-lateral) .mensagem p{
     font-size: 14px;
     color: var(--azul-marinho);
     line-height: 1.5;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 }
 
 main:has(.nav-lateral) .mensagem button{
@@ -849,69 +790,49 @@ main:has(.nav-lateral) .mensagem button{
     background-color: var(--verde-agua);
     color: var(--branco);
     cursor: pointer;
-    transition: 0.3s;
-}
-
-main:has(.nav-lateral) .mensagem button:hover{
-    background-color: var(--azul-marinho);
 }
 
 /* NOTAS */
 
-main:has(.nav-lateral) .header-notas{
-    height: 56px;
-    display: flex;
-    align-items: flex-start;
-}
-
 main:has(.nav-lateral) .header-notas h2{
-    font-size: clamp(22px, 3.6vh, 28px);
+    font-size: 28px;
     color: var(--azul-marinho);
+    margin-bottom: 30px;
 }
 
 main:has(.nav-lateral) .container-notas{
-    height: calc(100% - 56px);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: minmax(0, 1fr);
-    gap: 25px;
+    gap: 30px;
 }
 
 main:has(.nav-lateral) .notas-esquerda,
 main:has(.nav-lateral) .notas-direita{
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: clamp(14px, 2.5vh, 22px);
+    padding: 25px;
     background-color: var(--branco);
     border: 1px solid var(--platina);
     border-radius: 15px;
-    overflow: auto;
 }
 
 main:has(.nav-lateral) .container-notas h3{
-    flex: 0 0 auto;
     font-size: 18px;
     color: var(--azul-marinho);
-    margin-bottom: clamp(10px, 2vh, 18px);
+    margin-bottom: 25px;
 }
 
 main:has(.nav-lateral) .box-notas{
-    flex: 1;
-    min-height: 0;
-    max-height: 90px;
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 10px 15px;
-    margin-bottom: clamp(8px, 1.5vh, 12px);
+    padding: 15px;
+    margin-bottom: 15px;
     background-color: var(--branca-pura);
     border-radius: 12px;
 }
 
 main:has(.nav-lateral) .box-notas .icone{
-    width: 44px;
-    height: 44px;
+    width: 50px;
+    height: 50px;
     object-fit: cover;
     border-radius: 10px;
 }
@@ -920,7 +841,7 @@ main:has(.nav-lateral) .box-notas .info{
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 main:has(.nav-lateral) .box-notas .texto{
@@ -939,29 +860,22 @@ main:has(.nav-lateral) .box-notas .nota{
 }
 
 main:has(.nav-lateral) .lista{
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
     list-style: none;
 }
 
 main:has(.nav-lateral) .lista .item{
-    flex: 1;
-    min-height: 0;
-    max-height: 90px;
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 10px 15px;
-    margin-bottom: clamp(8px, 1.5vh, 12px);
+    padding: 15px;
+    margin-bottom: 15px;
     background-color: var(--branca-pura);
     border-radius: 12px;
 }
 
 main:has(.nav-lateral) .lista .icone{
-    width: 44px;
-    height: 44px;
+    width: 50px;
+    height: 50px;
     object-fit: cover;
     border-radius: 10px;
 }
@@ -970,8 +884,9 @@ main:has(.nav-lateral) .lista .info{
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
 }
+
 
 main:has(.nav-lateral) .titulo-atividade{
     font-size: 14px;
@@ -984,10 +899,9 @@ main:has(.nav-lateral) .prazo{
 }
 
 main:has(.nav-lateral) .status{
-    padding: 6px 12px;
+    padding: 7px 12px;
     border-radius: 20px;
     background-color: var(--verde-agua);
     color: var(--branco);
     font-size: 12px;
-    white-space: nowrap;
 }
