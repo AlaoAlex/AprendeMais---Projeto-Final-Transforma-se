@@ -1,3 +1,25 @@
+<?php
+    session_start();
+
+
+$errors=[
+    "sizeError" => $_SESSION['filesize_error'] ?? "",
+    "uploadError" => $_SESSION['upload_error'] ?? "",
+    "typeError" => $_SESSION['filetype_error'] ?? "",
+    "readError" => $_SESSION['upload_error'] ?? "",
+    "apiError" => $_SESSION['api_error'] ?? ""
+];
+
+session_unset();
+
+function showError($error){
+    return !empty($error) ? "<p class='error-message'>$error</p>" : '';
+}
+
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -10,26 +32,39 @@
 
 <body>
     <main>
-<!------------------------------------------------------------------------------------------------------>
-<!-- MENU LATERAL -->
+        <!------------------------------------------------------------------------------------------------------>
+        <!-- MENU LATERAL -->
         <section class="nav-lateral" id="menu">
             <img src="img/logo-lateral.png" alt="livro-com-sol" class="logo">
             <nav class="nav">
-                <a href="#inicio" class="link" id="link-inicio">Inicio</a>
-                <a href="#trilhas" class="link" id="link-trilhas">Minhas Trilhas</a>
-                <a href="#quizzes" class="link" id="link-quizzes">Quizzes</a>
-                <a href="#notas" class="link" id="link-notas">Notas</a>
+                <a href="#" class="link" id="link-inicio" onclick="mostrarContent('inicio')">Inicio</a>
+                <a href="#" class="link" id="link-trilhas" onclick="mostrarContent('trilhas')">Minhas Trilhas</a>
+                <a href="#" class="link" id="link-quizzes" onclick="mostrarContent('quizzes')">Resumo e Questões</a>
+                <a href="#" class="link" id="link-quizzes" onclick="mostrarContent('resultado')">Resultado</a>
+                <a href="#" class="link" id="link-notas" onclick="mostrarContent('notas')">Notas</a>
             </nav>
         </section>
-<!------------------------------------------------------------------------------------------------------>
-<!-- INÍCIO -->
-        <section class="content-box" id="inicio">
-            <div class="inicio">
-                upar conteudo
+        <!------------------------------------------------------------------------------------------------------>
+        <!-- INÍCIO -->
+        <section class="content-box active" id="inicio">
+            <div class="upload-box">
+                <h2>Escolha o conteúdo que quer estudar!</h2>
+                <span>Lembre-se que somentes arquivos .pdf são aceitos!</span>
+                <form action="uploads.php" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file"> <br>
+                    <button type="submit" name="submit">Upload</button> <br>
+                </form> <br>
+                <?= showError($errors["sizeError"]); ?> <br>
+                <?= showError($errors["uploadError"]); ?> <br>
+                <?= showError($errors["typeError"]); ?> <br>
+                <?= showError($errors["readError"]); ?> <br>
+                <?= showError($errors["apiError"]); ?> <br>
+                <span class="span-volta">Trocou de ideia? Volte a página inicial clicando <a
+                        href="index.html">aqui</a></span>
             </div>
         </section>
-<!------------------------------------------------------------------------------------------------------>
-<!-- MINHA TRILHA -->
+        <!------------------------------------------------------------------------------------------------------>
+        <!-- MINHA TRILHA -->
         <section class="content-box" id="trilhas">
             <div class="trilhas">
                 <div class="trilha-superior">
@@ -37,33 +72,11 @@
                     <p class="subtitulo">Explore as matérias e encontre o que precisa.</p>
                     <input type="search" list="lista-materias" class="btn-pesquisa" id="campo-busca"
                         placeholder="Buscar aula ou assunto..." />
-                    <datalist id="lista-materias">
-                        <option value="Português-Interpretação de texto">
-                        <option value="Matemática-Funções de 1º e 2º grau">
-                        <option value="Ciências-Ecossistemas e biodiversidade">
-                        <option value="História-Brasil República">
-                    </datalist>
-                    <label for="op-disciplina" class="label"></label>
-                    <select name="disciplina" id="op-disciplina" class="filtro">
-                        <option value="" selected disabled>Todas as disciplina</option>
-                        <option value="op1">Português</option>
-                        <option value="op2">Matemática</option>
-                        <option value="op3">História</option>
-                        <option value="op4">Ciências</option>
-                    </select>
-                    <label for="op-niveis" class="label"></label>
-                    <select name="niveis" id="op-niveis" class="filtro">
-                        <option value="" selected disabled>Todos os níveis</option>
-                        <option value="basico">Básico</option>
-                        <option value="intermediario">intermediário</option>
-                        <option value="avancado">avançado</option>
-                    </select>
                 </div>
-
                 <div class="trilha-inferior">
                     <div class="box-trilha">
                         <img src="img/logo-portugues.jpg" alt="livro" class="trilha-icone">
-                        <h2>Português</h2>
+                        <h2 class="box-texto">Português</h2>
                         <h3>interpretação de texto</h3>
                         <p>Leia, compreenda e intreperte.</p>
                         <span class="tag-aulas">5 Aulas</span>
@@ -71,7 +84,7 @@
                     </div>
                     <div class="box-trilha">
                         <img src="img/logo-matematica.jpg" alt="calculadora" class="trilha-icone">
-                        <h2>Matemática</h2>
+                        <h2 class="box-texto">Matemática</h2>
                         <h3>Funções de 1 e 2 grau</h3>
                         <p>Conceitos, gráficos e aplicações.</p>
                         <span class="tag-aulas">6 Aulas</span>
@@ -79,7 +92,7 @@
                     </div>
                     <div class="box-trilha">
                         <img src="img/logo-ciencias.jpg" alt="folhas" class="trilha-icone">
-                        <h2>Ciências</h2>
+                        <h2 class="box-texto">Ciências</h2>
                         <h3>Ecossistemas e biodiversidade</h3>
                         <p>Relações entre seres vivos e meio ambiente.</p>
                         <span class="tag-aulas">4 Aulas</span>
@@ -87,7 +100,7 @@
                     </div>
                     <div class="box-trilha">
                         <img src="img/logo-historia.jpg" alt="livro" class="trilha-icone">
-                        <h2>História</h2>
+                        <h2 class="box-texto">História</h2>
                         <h3>Brasil República</h3>
                         <p>Da proclamação à redemocratização</p>
                         <span class="tag-aulas">5 Aulas</span>
@@ -96,87 +109,58 @@
                 </div>
             </div>
         </section>
-<!------------------------------------------------------------------------------------------------------>
-<!-- QUIZZES -->
+        <!------------------------------------------------------------------------------------------------------>
+        <!-- QUIZZES -->
         <section class="content-box" id="quizzes">
             <div class="quiz">
                 <div class="header-quiz">
-                    <span>Voltar</span>
                     <div class="progresso">
-                        <label for="progresso-quiz" class="texto" id="texto-progresso">3 de 10</label>
-                        <progress id="progresso-quiz" class="barra" value="3" max="10">30%</progress>
+                        <label for="progresso-quiz" class="texto" id="texto-progresso">0 de 5</label>
+                        <progress id="progresso-quiz" class="barra" value="0" max="5">0%</progress>
                     </div>
                 </div>
                 <div class="quiz-superior">
-                    <h2 class="titulo" id="titulo-quiz">Desafio de Matemática</h2>
-                    <p class="subtitulo">Resolva a questão e escolha a alternativa correta</p>
+                    <h2 class="titulo" id="titulo-quiz">Desafio</h2>
+                    <p class="subtitulo" id="subtitulo-quiz">Leia o resumo abaixo antes de iniciar as questões</p>
                 </div>
                 <div class="quiz-inferior">
-                    <div class="box-quiz">
-                        <form id="form-quiz">
-                            <h2 class="pergunta" id="texto-pergunta">1. Qual é o resultado de 2 + 3 * 4?</h2>
-                            <div class="opcao">
-                                <label class="label">
-                                    <input type="radio" name="questao1" value="14" class="radio" id="alt-1" checked />
-                                    <span class="resposta">14</span>
-                                </label>
-                            </div>
-                            <div class="opcao">
-                                <label class="label">
-                                    <input type="radio" name="questao1" value="20" class="radio" id="alt-2" />
-                                    <span class="resposta">20</span>
-                                </label>
-                            </div>
-                            <div class="opcao">
-                                <label class="label">
-                                    <input type="radio" name="questao1" value="10" class="radio" id="alt-3" />
-                                    <span class="resposta">10</span>
-                                </label>
-                            </div>
-                            <div class="opcao">
-                                <label class="label">
-                                    <input type="radio" name="questao1" value="12" class="radio" id="alt-4" />
-                                    <span class="resposta">12</span>
-                                </label>
-                            </div>
-                            <div class="dica" id="box-dica">
-                                <span class="icone-dica">?</span>
-                                <span class="texto-dica" id="texto-dica">Lembre-se que a multiplicação tem propriedade
-                                    sobre a adição.</span>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-                <div class="footer-quiz">
-                    <span class="icone">Relógio</span>
-                    <span class="texto"><time id="tempo-restante">12:34</time>restantes</span>
-                    <button type="submit" class="botao" id="btn-proxima">Proxima pergunta</button>
+                    <div class="box-quiz" id="quizQuestoes"></div>
                 </div>
             </div>
+            <div class="footer-quiz">
+                <span class="texto"><time id="tempo-restante">10:00</time> restantes</span>
+                <button type="button" class="botao" id="btn-proxima" onclick="proximaQuestao()">Iniciar
+                    questões</button>
+            </div>
+
+            <script src="quiz.js"></script>
+            <script>
+                carregar();
+            </script>
         </section>
-<!------------------------------------------------------------------------------------------------------>
-<!-- RESULTADO DO QUIZ -->
+        <!------------------------------------------------------------------------------------------------------>
+        <!-- RESULTADO DO QUIZ -->
         <section class="content-box" id="resultado">
             <div class="resultado-superior">
                 <img src="img/confeti.png" alt="confeti" class="confeti">
                 <img src="img/trofeu-1.png" alt="trofeu" class="trofeu">
                 <img src="img/confeti.png" alt="confeti" class="confeti">
-                <h2 class="pontuacao" id="nota-final">9/10</h2>
-                <h3 class="titulo" id="mensagem-final">Você mandou bem Maria!</h3>
-                <p class="subtitulo">Seu esforço está trazendo ótimos resultados.</p>
+                <h2 class="pontuacao" id="nota-final">0/5</h2>
+                <h3 class="titulo" id="mensagem-final">Quiz ainda não concluído!</h3>
+                <p class="subtitulo" id="subtitulo-final">Responda e finalize o quiz para gerar seu desempenho.</p>
             </div>
             <div class="resultado-centro">
                 <div class="card-resumo">
                     <span class="texto">Acertos</span>
-                    <p id="total-acertos">9</p>
+                    <p id="total-acertos">0</p>
                 </div>
                 <div class="card-resumo">
                     <span class="texto">Erros</span>
-                    <p id="total-erros">1</p>
+                    <p id="total-erros">0</p>
                 </div>
                 <div class="card-resumo">
                     <span class="texto">Tempo</span>
-                    <p id="tempo-total">8 min</p>
+                    <p id="tempo-total">0 seg</p>
                 </div>
             </div>
             <div class="resultado-inferior">
@@ -184,37 +168,37 @@
                     <h3 class="titulo">Seu desempenho por assunto</h3>
                     <div class="item">
                         <label for="prog-mat" class="texto">Matemática</label>
-                        <progress id="prog-mat" class="barra" value="90" max="100">90%</progress>
-                        <span class="porcentagem" id="perc-mat">90%</span>
+                        <progress id="prog-mat" class="barra" value="0" max="100">0%</progress>
+                        <span class="porcentagem" id="perc-mat">0%</span>
                     </div>
 
                     <div class="item">
                         <label for="prog-port" class="texto">Português</label>
-                        <progress id="prog-port" class="barra" value="80" max="100">80%</progress>
-                        <span class="porcentagem" id="perc-port">80%</span>
+                        <progress id="prog-port" class="barra" value="0" max="100">0%</progress>
+                        <span class="porcentagem" id="perc-port">0%</span>
                     </div>
 
                     <div class="item">
                         <label for="prog-cien" class="texto">Ciências</label>
-                        <progress id="prog-cien" class="barra" value="75" max="100">75%</progress>
-                        <span class="porcentagem" id="perc-port">75%</span>
+                        <progress id="prog-cien" class="barra" value="0" max="100">0%</progress>
+                        <span class="porcentagem" id="perc-cien">0%</span>
                     </div>
 
                     <div class="item">
-                        <label for="prog-cien" class="texto">História</label>
-                        <progress id="prog-cien" class="barra" value="75" max="100">80%</progress>
-                        <span class="porcentagem" id="perc-port">80%</span>
+                        <label for="prog-hist" class="texto">História</label>
+                        <progress id="prog-hist" class="barra" value="0" max="100">0%</progress>
+                        <span class="porcentagem" id="perc-hist">0%</span>
                     </div>
                 </div>
                 <div class="mensagem">
                     <h2>Continue assim!</h2>
                     <p>Você está evoluindo em cada desafio. Que tal avançar para a próxima trilha?</p>
-                    <button>Ver próxima trilha</button>
+                    <button type="button" class="botao" onclick="mostrarContent('trilhas')">Ver próxima trilha</button>
                 </div>
             </div>
         </section>
-<!------------------------------------------------------------------------------------------------------>
-<!-- NOTAS -->
+        <!------------------------------------------------------------------------------------------------------>
+        <!-- NOTAS -->
         <section class="content-box" id="notas">
             <div class="header-notas">
                 <h2>Minhas notas e atividades</h2>
@@ -297,8 +281,9 @@
                 </div>
             </div>
         </section>
-<!------------------------------------------------------------------------------------------------------>
+        <!------------------------------------------------------------------------------------------------------>
     </main>
+    <script src="script.js"></script>
 </body>
 
 </html>

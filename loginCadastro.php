@@ -37,14 +37,14 @@ if (isset($_POST["login"])){
         if (password_verify($password, $user["password"])){
             $_SESSION["name"]=$user["name"];
             $_SESSION["email"]=$user["email"];
-            header("Location: uploadPage.php");
+            header("Location: intranet.php");
             exit();
         }
     }
 
     $_SESSION["login_error"]="E-mail ou senha incorreta.";
     $_SESSION["active_form"]="login";
-    header("Location: login-e-cadastro.php");
+    header("Location: loginCadastroPage.php");
     exit();
 }
 

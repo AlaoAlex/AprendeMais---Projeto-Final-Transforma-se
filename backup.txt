@@ -29,3 +29,145 @@
                 <p class="descricao">Da proclamação à redemocratização</p>
                 <span class="tag-aulas">5 Aulas</span>
                 <span class="tag-nivel">Todos os niveis</span>
+
+
+
+                <!-- <label for="op-disciplina" class="label"></label>
+                    <select name="disciplina" id="op-disciplina" class="filtro">
+                        <option value="" selected disabled>Todas as disciplina</option>
+                        <option value="op1">Português</option>
+                        <option value="op2">Matemática</option>
+                        <option value="op3">História</option>
+                        <option value="op4">Ciências</option>
+                    </select>
+                    <label for="op-niveis" class="label"></label>
+                    <select name="niveis" id="op-niveis" class="filtro">
+                        <option value="" selected disabled>Todos os níveis</option>
+                        <option value="basico">Básico</option>
+                        <option value="intermediario">intermediário</option>
+                        <option value="avancado">avançado</option>
+                    </select> -->
+
+                        <form id="form-quiz">
+                            <h2 class="pergunta" id="texto-pergunta">1. Qual é o resultado de 2 + 3 * 4?</h2>
+                            <div class="opcao">
+                                <label class="label">
+                                    <input type="radio" name="questao1" value="14" class="radio" id="alt-1" checked />
+                                    <span class="resposta">14</span>
+                                </label>
+                            </div>
+                            <div class="opcao">
+                                <label class="label">
+                                    <input type="radio" name="questao1" value="20" class="radio" id="alt-2" />
+                                    <span class="resposta">20</span>
+                                </label>
+                            </div>
+                            <div class="opcao">
+                                <label class="label">
+                                    <input type="radio" name="questao1" value="10" class="radio" id="alt-3" />
+                                    <span class="resposta">10</span>
+                                </label>
+                            </div>
+                            <div class="opcao">
+                                <label class="label">
+                                    <input type="radio" name="questao1" value="12" class="radio" id="alt-4" />
+                                    <span class="resposta">12</span>
+                                </label>
+                            </div>
+                            <div class="dica" id="box-dica">
+                                <span class="icone-dica">?</span>
+                                <span class="texto-dica" id="texto-dica">Lembre-se que a multiplicação tem propriedade
+                                    sobre a adição.</span>
+                            </div>
+                        </form>
+
+
+        <section class="content-box" id="quizzes">
+            <div class="quiz">
+                <div class="header-quiz">
+                    <span>Voltar</span>
+                    <div class="progresso">
+                        <label for="progresso-quiz" class="texto" id="texto-progresso">3 de 10</label>
+                        <progress id="progresso-quiz" class="barra" value="3" max="10">30%</progress>
+                    </div>
+                </div>
+                <div class="quiz-superior">
+                    <h2 class="titulo" id="titulo-quiz">Desafio de Matemática</h2>
+                    <p class="subtitulo">Resolva a questão e escolha a alternativa correta</p>
+                </div>
+                <div class="quiz-inferior">
+                    <div class="box-quiz" id="quizQuestoes"></div>
+                </div>
+
+                <button type="button" onclick="proximaQuestao()">Proxima pergunta</button>
+
+                <!-- Carrega o arquivo JS e inicia o quiz -->
+                <script src="quiz.js"></script>
+                <script>
+                    carregar();
+                </script>
+            </div>
+            <div class="footer-quiz">
+                <span class="texto"><time id="tempo-restante">12:34</time> restantes</span>
+                <button type="submit" class="botao" id="btn-proxima">Proxima pergunta</button>
+            </div>
+            </div>
+        </section>
+
+        <section class="content-box" id="resultado">
+            <div class="resultado-superior">
+                <img src="img/confeti.png" alt="confeti" class="confeti">
+                <img src="img/trofeu-1.png" alt="trofeu" class="trofeu">
+                <img src="img/confeti.png" alt="confeti" class="confeti">
+                <h2 class="pontuacao" id="nota-final">9/10</h2>
+                <h3 class="titulo" id="mensagem-final">Você mandou bem Maria!</h3>
+                <p class="subtitulo">Seu esforço está trazendo ótimos resultados.</p>
+            </div>
+            <div class="resultado-centro">
+                <div class="card-resumo">
+                    <span class="texto">Acertos</span>
+                    <p id="total-acertos">9</p>
+                </div>
+                <div class="card-resumo">
+                    <span class="texto">Erros</span>
+                    <p id="total-erros">1</p>
+                </div>
+                <div class="card-resumo">
+                    <span class="texto">Tempo</span>
+                    <p id="tempo-total">8 min</p>
+                </div>
+            </div>
+            <div class="resultado-inferior">
+                <div class="estatisticas">
+                    <h3 class="titulo">Seu desempenho por assunto</h3>
+                    <div class="item">
+                        <label for="prog-mat" class="texto">Matemática</label>
+                        <progress id="prog-mat" class="barra" value="90" max="100">90%</progress>
+                        <span class="porcentagem" id="perc-mat">90%</span>
+                    </div>
+
+                    <div class="item">
+                        <label for="prog-port" class="texto">Português</label>
+                        <progress id="prog-port" class="barra" value="80" max="100">80%</progress>
+                        <span class="porcentagem" id="perc-port">80%</span>
+                    </div>
+
+                    <div class="item">
+                        <label for="prog-cien" class="texto">Ciências</label>
+                        <progress id="prog-cien" class="barra" value="75" max="100">75%</progress>
+                        <span class="porcentagem" id="perc-port">75%</span>
+                    </div>
+
+                    <div class="item">
+                        <label for="prog-cien" class="texto">História</label>
+                        <progress id="prog-cien" class="barra" value="75" max="100">80%</progress>
+                        <span class="porcentagem" id="perc-port">80%</span>
+                    </div>
+                </div>
+                <div class="mensagem">
+                    <h2>Continue assim!</h2>
+                    <p>Você está evoluindo em cada desafio. Que tal avançar para a próxima trilha?</p>
+                    <button>Ver próxima trilha</button>
+                </div>
+            </div>
+        </section>
