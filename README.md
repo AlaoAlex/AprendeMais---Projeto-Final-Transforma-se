@@ -167,16 +167,18 @@ O protótipo com todas as telas da plataforma está disponível em:
 aprende-mais/
 ├── index.html
 ├── README.md
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
+├── style.css
+├── styleOld.css
+├── script.js
+├── quiz.js
 ├── img/
 │   └── (imagens e logotipo)
-└── pages/
-    ├── conteudos.html
-    ├── quiz.html
-    └── resultado.html
+├── intranet.php
+├── config.php
+├── loginCadastro.php
+├── loginCadastroPage.php
+├── uploads.php
+├── retorno.json
 ```
 
 ## 13. Metodologia e organização da equipe
