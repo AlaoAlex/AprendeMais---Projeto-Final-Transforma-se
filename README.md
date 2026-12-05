@@ -178,7 +178,7 @@ aprende-mais/
 ├── loginCadastro.php
 ├── loginCadastroPage.php
 ├── uploads.php
-├── retorno.json
+└── retorno.json
 ```
 
 ## 13. Metodologia e organização da equipe
